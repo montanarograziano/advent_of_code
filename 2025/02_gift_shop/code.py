@@ -4,7 +4,7 @@
 import pathlib
 import sys
 
-INPUT_FILE = "example.txt"
+INPUT_FILE = "input.txt"
 
 
 def parse_data(puzzle_input: str):
@@ -12,34 +12,49 @@ def parse_data(puzzle_input: str):
     return puzzle_input.split(",")
 
 
-def part1(data):
-    """Solve part 1."""
+def is_divisible_by_two(s):
+    length = len(s)
 
-    def has_equal_substrings(s: str) -> str | None:
-        """Check if string is made of equal repeating substrings."""
-        length = len(s)
-        for divisor in range(1, length // 2 + 1):
-            if length % divisor == 0:
-                substring = s[:divisor]
-                if substring * (length // divisor) == s:
-                    return s
-        return None
+    if length % 2 != 0:
+        return False
+
+    mid = length // 2
+
+    first_half = s[:mid]
+    second_half = s[mid:]
+
+    return first_half == second_half
+
+
+def part1(data: str):
+    """Solve part 1."""
 
     res = 0
     for line in data:
         first_id, last_id = line.split("-")
         for id in range(int(first_id), int(last_id) + 1):
             w = str(id)
-            repeated = has_equal_substrings(w)
-            if repeated is not None:
-                print(repeated)
-                res += int(repeated)
+            if is_divisible_by_two(w):
+                res += int(w)
 
     return res
 
 
+def is_divisible(s):
+    return s in (s + s)[1:-1]
+
+
 def part2(data):
     """Solve part 2."""
+    res = 0
+    for line in data:
+        first_id, last_id = line.split("-")
+        for id in range(int(first_id), int(last_id) + 1):
+            w = str(id)
+            if is_divisible(w):
+                res += int(w)
+
+    return res
 
 
 def solve(puzzle_input):
